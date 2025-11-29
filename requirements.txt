@@ -1,0 +1,5 @@
+# SOAR-lite Incident Playbook Engine
+# Dependencies
+
+# Required for YAML parsing (playbook definitions)
+PyYAML>=6.0

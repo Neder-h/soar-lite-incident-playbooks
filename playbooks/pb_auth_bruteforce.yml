@@ -1,0 +1,37 @@
+# pb_auth_bruteforce.yml
+# Playbook for detecting and responding to SSH brute-force attempts
+
+id: pb_auth_bruteforce
+name: SSH Brute Force Detection Response
+description: >
+  Automated response playbook for SSH authentication brute-force attempts.
+  Identifies suspicious login patterns and escalates for investigation.
+version: "1.0"
+author: SOC Team
+
+mitre_attack:
+  technique_id: T1110
+  technique_name: Brute Force
+
+trigger:
+  any_tags:
+    - POSSIBLE_BRUTEFORCE
+    - SUSPICIOUS_SUCCESS
+  min_severity: medium
+
+steps:
+  - action: add_comment
+    params:
+      comment: "Automated playbook triggered for potential SSH brute-force on host {host} from IP {ip}"
+
+  - action: tag_event
+    params:
+      tag: SSH_BRUTEFORCE
+
+  - action: run_command
+    params:
+      command: "echo 'Triage: checking failed SSH attempts for IP {ip} on host {host}'"
+
+  - action: set_status
+    params:
+      status: ESCALATE_TIER2

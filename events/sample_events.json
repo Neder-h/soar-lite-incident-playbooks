@@ -1,0 +1,122 @@
+[
+  {
+    "id": "evt-001",
+    "source": "sshd",
+    "event_type": "ssh_auth_failure",
+    "severity": "medium",
+    "timestamp": "2025-05-28T10:15:32Z",
+    "host": "prod-web-01",
+    "user": "admin",
+    "ip": "192.168.1.105",
+    "message": "Failed password for admin from 192.168.1.105 port 22 ssh2",
+    "tags": ["POSSIBLE_BRUTEFORCE", "SSH"]
+  },
+  {
+    "id": "evt-002",
+    "source": "sshd",
+    "event_type": "ssh_auth_success",
+    "severity": "high",
+    "timestamp": "2025-05-28T10:16:45Z",
+    "host": "prod-web-01",
+    "user": "admin",
+    "ip": "192.168.1.105",
+    "message": "Accepted password for admin from 192.168.1.105 after 47 failed attempts",
+    "tags": ["SUSPICIOUS_SUCCESS", "SSH"]
+  },
+  {
+    "id": "evt-003",
+    "source": "auditd",
+    "event_type": "process_priv_esc",
+    "severity": "high",
+    "timestamp": "2025-05-28T10:18:22Z",
+    "host": "prod-db-01",
+    "user": "www-data",
+    "ip": "10.0.0.50",
+    "message": "Process /tmp/.hidden/exploit executed with elevated privileges",
+    "tags": ["PRIV_ESC_ACTIVITY", "CVE_EXPLOIT"]
+  },
+  {
+    "id": "evt-004",
+    "source": "waf",
+    "event_type": "web_sqli",
+    "severity": "high",
+    "timestamp": "2025-05-28T10:20:11Z",
+    "host": "prod-web-02",
+    "user": "anonymous",
+    "ip": "203.0.113.42",
+    "message": "SQL injection detected: GET /search?q=1' OR '1'='1",
+    "tags": ["WEB_SQLI_PATTERN", "WAF_ALERT"]
+  },
+  {
+    "id": "evt-005",
+    "source": "waf",
+    "event_type": "web_sqli",
+    "severity": "critical",
+    "timestamp": "2025-05-28T10:21:33Z",
+    "host": "prod-web-02",
+    "user": "anonymous",
+    "ip": "203.0.113.42",
+    "message": "SQL injection UNION SELECT attempt on /products endpoint",
+    "tags": ["WEB_SQLI_PATTERN", "DATA_EXFIL_ATTEMPT"]
+  },
+  {
+    "id": "evt-006",
+    "source": "antivirus",
+    "event_type": "malware_detected",
+    "severity": "critical",
+    "timestamp": "2025-05-28T10:25:00Z",
+    "host": "workstation-042",
+    "user": "jsmith",
+    "ip": "10.10.5.42",
+    "message": "Trojan detected in Downloads folder",
+    "tags": ["MALWARE", "TROJAN"]
+  },
+  {
+    "id": "evt-007",
+    "source": "sshd",
+    "event_type": "ssh_auth_success",
+    "severity": "low",
+    "timestamp": "2025-05-28T10:35:00Z",
+    "host": "dev-server-01",
+    "user": "developer",
+    "ip": "10.10.1.15",
+    "message": "Accepted publickey for developer from internal IP",
+    "tags": ["SSH", "AUTH_SUCCESS"]
+  },
+  {
+    "id": "evt-008",
+    "source": "auditd",
+    "event_type": "process_priv_esc",
+    "severity": "medium",
+    "timestamp": "2025-05-28T10:40:22Z",
+    "host": "prod-app-03",
+    "user": "appuser",
+    "ip": "10.0.0.103",
+    "message": "Sudo command executed: appuser ran /bin/bash as root",
+    "tags": ["PRIV_ESC_ACTIVITY", "SUDO"]
+  },
+  {
+    "id": "evt-009",
+    "source": "webserver",
+    "event_type": "web_request",
+    "severity": "low",
+    "timestamp": "2025-05-28T10:45:00Z",
+    "host": "prod-web-01",
+    "user": "anonymous",
+    "ip": "192.168.50.100",
+    "message": "GET /index.html HTTP/1.1 200 OK",
+    "tags": ["WEB", "NORMAL_TRAFFIC"]
+  },
+  {
+    "id": "evt-010",
+    "source": "firewall",
+    "event_type": "network_connection",
+    "severity": "low",
+    "timestamp": "2025-05-28T10:50:00Z",
+    "host": "fw-edge-01",
+    "user": "system",
+    "ip": "8.8.8.8",
+    "message": "Outbound DNS query to 8.8.8.8 allowed",
+    "tags": ["NETWORK", "DNS", "ALLOWED"]
+  }
+]

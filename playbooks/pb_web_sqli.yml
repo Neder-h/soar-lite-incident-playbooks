@@ -1,0 +1,39 @@
+# pb_web_sqli.yml
+# Playbook for SQL injection detection and response
+
+id: pb_web_sqli
+name: Web SQL Injection Response
+description: >
+  Automated response to detected SQL injection attempts against web applications.
+  Logs attack details and sets status for analyst review.
+version: "1.0"
+author: SOC Team
+
+mitre_attack:
+  technique_id: T1190
+  technique_name: Exploit Public-Facing Application
+
+trigger:
+  any_tags:
+    - WEB_SQLI_PATTERN
+  min_severity: medium
+  event_types:
+    - web_sqli
+
+steps:
+  - action: add_comment
+    params:
+      comment: "SQLi attack detected. Source IP: {ip}, Target: {host}, Payload in message field."
+
+  - action: tag_event
+    params:
+      tag: WEB_SQLI_PLAYBOOK
+
+  - action: set_status
+    params:
+      status: OPEN
+
+  - action: log_message
+    params:
+      message: "SQL Injection playbook completed for event {id} from {ip}"
+      level: info

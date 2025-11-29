@@ -1,0 +1,35 @@
+# pb_priv_esc.yml
+# Playbook for privilege escalation detection and response
+
+id: pb_priv_esc
+name: Privilege Escalation Response
+description: >
+  Responds to potential privilege escalation attempts by logging details
+  and escalating to Tier 2 analysts.
+version: "1.0"
+author: SOC Team
+
+mitre_attack:
+  technique_id: T1548
+  technique_name: Abuse Elevation Control Mechanism
+
+trigger:
+  any_tags:
+    - PRIV_ESC_ACTIVITY
+  min_severity: medium
+  event_types:
+    - process_priv_esc
+
+steps:
+  - action: log_message
+    params:
+      message: "Privilege escalation detected: {message}"
+      level: warning
+
+  - action: add_comment
+    params:
+      comment: "Priv esc alert on {host} by user {user}. Process may have elevated privileges."
+
+  - action: set_status
+    params:
+      status: ESCALATE_TIER2
